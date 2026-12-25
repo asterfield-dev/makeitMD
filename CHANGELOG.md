@@ -13,6 +13,57 @@ See [`docs/versioning.md`](docs/versioning.md) for what the numbers mean and
 
 Use this section for changes that are merged but not released yet.
 
+## v0.1.7 - 2026-12-25
+
+A message that is not Markdown keeps its line breaks.
+
+This promotes `v0.1.7-alpha.1` with no code changes. The alpha ran on the
+production bot, which has no test twin, for less than a day. One live message
+in classic `parse_mode` HTML was checked in Telegram's answer: `<br>` was
+accepted on the first attempt, and lines stayed apart in a paragraph and
+inside a quote. The rule was also run over the 58 stored conversions: it
+changes 15, all without Markdown block lines.
+
+### Security
+
+- Built with Go 1.26.12, which fixes GO-2026-7051 and GO-2026-7052 in
+  `net/http`. `v0.1.6` is exposed to both.
+
+### Fixed
+
+- Plain text, and HTML written for Telegram's classic `parse_mode`, no longer
+  come back as one glued paragraph: single newlines are sent as `<br>`.
+  Messages with a heading, table or bullet line, HTML with layout tags such as
+  `<p>`, and files are sent as before.
+
+### Changed
+
+- How it works says that HTML is rendered too. It always was.
+
+## v0.1.7-alpha.1 - 2026-12-25
+
+Found in the production bot's own conversions. It runs on the production bot,
+since there is no test one: Telegram's reading of `<br>` in Rich Markdown has
+not been seen live yet.
+
+### Security
+
+- Built with Go 1.26.12, which fixes GO-2026-7051 and GO-2026-7052 in
+  `net/http`. `govulncheck` finds the bot reaching both through its HTTP
+  client and health server.
+
+### Fixed
+
+- **A message that is not Markdown keeps its line breaks.** Rich Markdown reads
+  a single newline as a space, so plain text, and HTML written for Telegram's
+  classic `parse_mode`, came back as one glued paragraph. Such newlines are now
+  sent as `<br>`. Messages with a heading, table or bullet line, HTML with
+  layout tags such as `<p>`, and files are sent as before.
+
+### Changed
+
+- How it works says that HTML is rendered too. It always was.
+
 ## v0.1.6 - 2026-11-17
 
 The GitHub organization FreshLabDev is now asterfield-dev, and the bot moves

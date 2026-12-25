@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/asterfield-dev/makeitMD/releases"><img src="https://img.shields.io/github/v/release/asterfield-dev/makeitMD?include_prereleases&sort=semver&style=for-the-badge&label=latest&labelColor=0f172a&color=26A5E4" alt="latest version"></a>
-  <a href="docs/versioning.md"><img src="https://img.shields.io/badge/stable-v0.1.0-26A5E4?style=for-the-badge&labelColor=0f172a" alt="stable version"></a>
+  <a href="docs/versioning.md"><img src="https://img.shields.io/badge/stable-v0.1.7-26A5E4?style=for-the-badge&labelColor=0f172a" alt="stable version"></a>
   <a href="go.mod"><img src="https://img.shields.io/github/go-mod/go-version/asterfield-dev/makeitMD?style=for-the-badge&logo=go&logoColor=white&label=go&labelColor=0f172a&color=00ADD8" alt="Go version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-334155?style=for-the-badge&labelColor=0f172a" alt="Apache-2.0 license"></a>
   <a href="https://t.me/makeitMD_bot"><img src="https://img.shields.io/badge/telegram-%40makeitMD__bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0f172a" alt="Telegram bot"></a>
@@ -40,15 +40,15 @@ chat and receive Telegram's native rendering immediately.
 
 | Channel | Version | Meaning |
 |:--|:--|:--|
-| Stable tag | `v0.1.2` | Latest stable version recorded in this repository |
-| Development | `dev` | File input and clearer formula help, not released |
+| Stable tag | `v0.1.7` | Latest stable version recorded in this repository |
+| Development | `dev` | See `Unreleased` in the [changelog](CHANGELOG.md) |
 
 The running production version must be checked through `/healthz` or About;
 this table is not a live deployment check.
 
 ## Quick Start
 
-You need Go 1.26.10+, Docker, a Telegram token from
+You need Go 1.26.12+, Docker, a Telegram token from
 [BotFather](https://t.me/BotFather), and access to the Asterfield shared
 `core-postgres` database.
 
@@ -121,6 +121,19 @@ text, including formula source and custom emoji alternative text. Source bytes
 and rendered characters are different limits. Telegram also limits block count,
 nesting, media and table width. Oversized documents are not truncated or split
 automatically, because splitting could break tables, code or formulas.
+
+### HTML and line breaks
+
+Rich Markdown accepts HTML, so `<b>`, `<blockquote>`, `<table>` or `<details>`
+in the source are rendered by Telegram like the Markdown around them.
+
+Markdown reads a single newline as a space. A message that is not Markdown means
+its newlines, so makeitMD sends them as `<br>`: plain text, or HTML written for
+Telegram's classic `parse_mode`. A message counts as Markdown when it has a
+heading, table or bullet line outside code; its newlines then stay as written,
+as they do next to layout tags such as `<p>`, `<br>` or `<li>`. Code, formulas,
+numbered items and quote markers keep their own lines. Files are never changed
+this way: there a newline may be only the width of the author's editor.
 
 ### Formulas
 

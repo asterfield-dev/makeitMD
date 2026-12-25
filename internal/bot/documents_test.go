@@ -58,6 +58,18 @@ func TestDocumentUsesTheSameRichReplyAndKeepsOriginalInput(t *testing.T) {
 	assertDownloadCleaned(t, client)
 }
 
+// In a file a newline may be only the width of its author's editor.
+func TestDocumentLineBreaksAreNotRewritten(t *testing.T) {
+	const source = "первая строка\nвторая строка\n"
+	client := &fakeTelegram{fileContent: []byte(source)}
+	if err := newTestBot(client, &fakeStore{}).handle(context.Background(), testPaste(documentUpdate(t))); err != nil {
+		t.Fatal(err)
+	}
+	if len(client.rich) != 1 || client.rich[0] != source {
+		t.Fatalf("rich=%q", client.rich)
+	}
+}
+
 func TestTextDocumentDoesNotDependOnExtensionOrMIME(t *testing.T) {
 	for _, name := range []string{"notes.md", "notes.txt", "README", "data.json", "table.csv", "formula.tex", "other.custom"} {
 		t.Run(name, func(t *testing.T) {

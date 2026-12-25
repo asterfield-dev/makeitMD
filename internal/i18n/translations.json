@@ -341,6 +341,24 @@
   "uk": "Встав сюди Markdown — Telegram його оформить",
   "zh": "把 Markdown 粘贴到这里，交给 Telegram 排版"
  },
+ "how.html": {
+  "ar": "يعمل HTML أيضًا: وسوم مثل <code>&lt;b&gt;</code> و<code>&lt;blockquote&gt;</code> و<code>&lt;table&gt;</code>.",
+  "be": "HTML таксама працуе: тэгі накшталт <code>&lt;b&gt;</code>, <code>&lt;blockquote&gt;</code> і <code>&lt;table&gt;</code>.",
+  "ca": "L’HTML també funciona: etiquetes com <code>&lt;b&gt;</code>, <code>&lt;blockquote&gt;</code> i <code>&lt;table&gt;</code>.",
+  "cs": "HTML funguje taky: značky jako <code>&lt;b&gt;</code>, <code>&lt;blockquote&gt;</code> a <code>&lt;table&gt;</code>.",
+  "de": "HTML geht auch: Tags wie <code>&lt;b&gt;</code>, <code>&lt;blockquote&gt;</code> und <code>&lt;table&gt;</code>.",
+  "en": "HTML works too: tags such as <code>&lt;b&gt;</code>, <code>&lt;blockquote&gt;</code> and <code>&lt;table&gt;</code>.",
+  "es": "El HTML también funciona: etiquetas como <code>&lt;b&gt;</code>, <code>&lt;blockquote&gt;</code> y <code>&lt;table&gt;</code>.",
+  "fr": "Le HTML fonctionne aussi : des balises comme <code>&lt;b&gt;</code>, <code>&lt;blockquote&gt;</code> et <code>&lt;table&gt;</code>.",
+  "it": "Funziona anche l’HTML: tag come <code>&lt;b&gt;</code>, <code>&lt;blockquote&gt;</code> e <code>&lt;table&gt;</code>.",
+  "ja": "HTML も使えます：<code>&lt;b&gt;</code>、<code>&lt;blockquote&gt;</code>、<code>&lt;table&gt;</code> などのタグ。",
+  "pl": "HTML też działa: znaczniki takie jak <code>&lt;b&gt;</code>, <code>&lt;blockquote&gt;</code> i <code>&lt;table&gt;</code>.",
+  "ru": "HTML тоже работает: теги вроде <code>&lt;b&gt;</code>, <code>&lt;blockquote&gt;</code> и <code>&lt;table&gt;</code>.",
+  "sv": "HTML fungerar också: taggar som <code>&lt;b&gt;</code>, <code>&lt;blockquote&gt;</code> och <code>&lt;table&gt;</code>.",
+  "tr": "HTML de çalışır: <code>&lt;b&gt;</code>, <code>&lt;blockquote&gt;</code> ve <code>&lt;table&gt;</code> gibi etiketler.",
+  "uk": "HTML теж працює: теги на кшталт <code>&lt;b&gt;</code>, <code>&lt;blockquote&gt;</code> і <code>&lt;table&gt;</code>.",
+  "zh": "也支持 HTML：例如 <code>&lt;b&gt;</code>、<code>&lt;blockquote&gt;</code> 和 <code>&lt;table&gt;</code> 标签。"
+ },
  "how.limits": {
   "ar": "يدعم الرد الواحد حتى 32,768 حرفًا من النص المنسّق. يفرض Telegram أيضًا حدودًا على بنية المستند؛ قسّم المستندات الكبيرة بنفسك.",
   "be": "Адзін адказ падтрымлівае да 32 768 сімвалаў аформленага тэксту. Telegram таксама абмяжоўвае структуру дакумента; занадта вялікія дакументы падзяляй самастойна.",
