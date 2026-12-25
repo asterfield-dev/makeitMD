@@ -365,6 +365,37 @@ func TestLaTeXBracketDelimitersBecomeDollars(t *testing.T) {
 	}
 }
 
+// HTML written for the classic parse_mode, and any text that is not Markdown,
+// means its newlines. The stored source stays what the person sent.
+func TestMessageThatIsNotMarkdownKeepsItsLines(t *testing.T) {
+	client := &fakeTelegram{}
+	store := &fakeStore{}
+	const source = "<blockquote><b>Nylon</b>\nUso: \\(x\\)\nConfort</blockquote>"
+	if err := newTestBot(client, store).handle(context.Background(), testPaste(testUpdate(source))); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := client.rich[0], "<blockquote><b>Nylon</b><br>Uso: $x$<br>Confort</blockquote>"; got != want {
+		t.Fatalf("got %q want %q", got, want)
+	}
+	if store.sourceMessage.Text != source {
+		t.Fatalf("stored source=%q", store.sourceMessage.Text)
+	}
+}
+
+// Every newline here sits inside a formula or a code block that an earlier
+// rewrite or an entity produced, so none of them may become a break.
+func TestLineBreaksStayOutOfFormulasAndCode(t *testing.T) {
+	client := &fakeTelegram{}
+	update := testUpdate("Код\na = 1\nb = 2\n\\[\nx^2\n\\]\nконец")
+	update.Message.Entities = []tg.MessageEntity{{Type: "pre", Offset: 4, Length: 11}}
+	if err := newTestBot(client, &fakeStore{}).handle(context.Background(), testPaste(update)); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := client.rich[0], "Код\n```\na = 1\nb = 2\n```\n$$x^2$$\nконец"; got != want {
+		t.Fatalf("got %q want %q", got, want)
+	}
+}
+
 // richPaste is what Telegram Desktop sends after an ordinary paste of a
 // chatbot's answer: the table and list are bare lines, the quote an entity.
 func richPaste() tg.Update {

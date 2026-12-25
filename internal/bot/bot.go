@@ -8,7 +8,6 @@ import (
 	"log/slog"
 	"math/rand"
 	"net/http"
-	"regexp"
 	"strings"
 	"sync/atomic"
 	"time"
@@ -259,15 +258,18 @@ func (b *Bot) handle(ctx context.Context, p paste) error {
 	// Only pastes: a phone app copies display formulas without delimiters. A
 	// file is what its author wrote.
 	renderedMarkdown = richmarkdown.WrapBareFormulas(renderedMarkdown)
+	renderedMarkdown = richmarkdown.ConvertLaTeXDelimiters(renderedMarkdown)
+	// Last, once every formula is on one line. A message that is not Markdown
+	// means its newlines; in a file they may be only the editor's width.
+	renderedMarkdown = richmarkdown.KeepLineBreaks(renderedMarkdown)
 	return b.convert(ctx, p, renderedMarkdown, lostPasteStructure(message))
 }
 
-// convert is shared by pasted text and downloaded text files. Only pastes
-// restore client entities; a document's caption never formats its contents.
+// convert is shared by pasted text and downloaded text files, and sends
+// renderedMarkdown as it is given: the source rewrites belong to the callers.
 // pasteHint adds the paste-without-formatting advice after a delivered reply.
 func (b *Bot) convert(ctx context.Context, p paste, renderedMarkdown string, pasteHint bool) error {
 	message := p.message
-	renderedMarkdown = richmarkdown.ConvertLaTeXDelimiters(renderedMarkdown)
 	conversionID, status, err := b.store.CreateConversion(ctx, p.updateID, *message, p.raws, renderedMarkdown)
 	if err != nil {
 		return err
@@ -348,17 +350,9 @@ func lostPasteStructure(message *tg.Message) bool {
 	if !richPaste {
 		return false
 	}
-	for _, line := range strings.Split(withoutCode(message.Text, message.Entities), "\n") {
-		if markdownBlockLine.MatchString(line) {
-			return false
-		}
-	}
-	return true
+	// A heading, table row or bullet still in the text means the Markdown arrived.
+	return !richmarkdown.BlockLine.MatchString(withoutCode(message.Text, message.Entities))
 }
-
-// A heading, table row or bullet still in the text means the Markdown arrived.
-// Numbered lines prove nothing: a rich paste keeps "1. Title" as plain text.
-var markdownBlockLine = regexp.MustCompile(`^\s{0,3}(#{1,6}\s|\||[-*+]\s)`)
 
 // withoutCode blanks the text under code entities, so a "# comment" inside a
 // pasted code block is not taken for a surviving heading.

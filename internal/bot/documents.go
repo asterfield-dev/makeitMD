@@ -13,6 +13,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/asterfield-dev/makeitMD/internal/richmarkdown"
 	"github.com/asterfield-dev/tg"
 
 	"github.com/asterfield-dev/makeitMD/internal/db"
@@ -61,7 +62,8 @@ func (b *Bot) handleDocument(ctx context.Context, p paste) error {
 	combined.Entities = nil
 	combined.Raw = nil
 	p.message = &combined
-	return b.convert(ctx, p, strings.TrimPrefix(source, "\uFEFF"), false)
+	// A document's caption never formats its contents.
+	return b.convert(ctx, p, richmarkdown.ConvertLaTeXDelimiters(strings.TrimPrefix(source, "\uFEFF")), false)
 }
 
 // documentSource accepts text by content, not by a user-controlled extension

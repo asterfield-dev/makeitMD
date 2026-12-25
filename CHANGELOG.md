@@ -13,6 +13,18 @@ See [`docs/versioning.md`](docs/versioning.md) for what the numbers mean and
 
 Use this section for changes that are merged but not released yet.
 
+### Fixed
+
+- **A message that is not Markdown keeps its line breaks.** Rich Markdown reads
+  a single newline as a space, so plain text, and HTML written for Telegram's
+  classic `parse_mode`, came back as one glued paragraph. Such newlines are now
+  sent as `<br>`. Messages with a heading, table or bullet line, HTML with
+  layout tags such as `<p>`, and files are sent as before.
+
+### Changed
+
+- How it works says that HTML is rendered too. It always was.
+
 ## v0.1.6 - 2026-11-17
 
 The GitHub organization FreshLabDev is now asterfield-dev, and the bot moves

@@ -122,6 +122,19 @@ and rendered characters are different limits. Telegram also limits block count,
 nesting, media and table width. Oversized documents are not truncated or split
 automatically, because splitting could break tables, code or formulas.
 
+### HTML and line breaks
+
+Rich Markdown accepts HTML, so `<b>`, `<blockquote>`, `<table>` or `<details>`
+in the source are rendered by Telegram like the Markdown around them.
+
+Markdown reads a single newline as a space. A message that is not Markdown means
+its newlines, so makeitMD sends them as `<br>`: plain text, or HTML written for
+Telegram's classic `parse_mode`. A message counts as Markdown when it has a
+heading, table or bullet line outside code; its newlines then stay as written,
+as they do next to layout tags such as `<p>`, `<br>` or `<li>`. Code, formulas,
+numbered items and quote markers keep their own lines. Files are never changed
+this way: there a newline may be only the width of the author's editor.
+
 ### Formulas
 
 Telegram Rich Markdown supports inline `$x^2 + y^2$`, block `$$E=mc^2$$`, and

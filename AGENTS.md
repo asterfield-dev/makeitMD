@@ -50,14 +50,18 @@ Keep makeitMD minimal, private by default, and production-minded.
 - Render text only in private chats. Pass plain source unchanged; when a Telegram
   client has consumed formatting into `Message.entities`, deterministically
   restore only those entity ranges before calling Bot API 10.1 `sendRichMessage`.
-- Two source rewrites, no more. First: `\(...\)` and `\[...\]` become `$...$` and `$$...$$`
+- Three source rewrites, no more. First: `\(...\)` and `\[...\]` become `$...$` and `$$...$$`
   outside code (`richmarkdown.ConvertLaTeXDelimiters`), and so do the doubled
   `\\(...\\)` and `\\[...\\]` of ChatGPT's copy button, with Markdown escapes
   removed from the content. It is a delimiter
   scanner, not a Markdown parser; keep it that narrow. Second, pastes only:
   `richmarkdown.WrapBareFormulas` wraps lines and language-less code blocks of
   bare LaTeX in `$$...$$` when the source delimits no formula. A line qualifies
-  only with no word of three or more letters left; do not loosen that.
+  only with no word of three or more letters left; do not loosen that. Third,
+  messages only, never files: `richmarkdown.KeepLineBreaks` sends single
+  newlines as `<br>` when no line outside code is a heading, table row or
+  bullet and no layout tag (`<p>`, `<br>`, `<li>`...) is present. It decides for
+  the whole message; do not make it guess paragraph by paragraph.
 - Text documents use the same conversion path. Accept UTF-8 by content, up to
   128 KiB; strip only an initial BOM for rendering and retain the original
   decoded source. Ignore captions and never join documents into pasted text.

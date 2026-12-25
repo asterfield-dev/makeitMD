@@ -99,7 +99,7 @@ func rootScreen(lang string) screen {
 // what it renders: both answer the same question, and a person who wonders why
 // their paste arrived as one message is reading this screen.
 func howScreen(lang string) screen {
-	body := i18n.T(lang, "how.body") + "\n\n" +
+	body := i18n.T(lang, "how.body") + " " + i18n.T(lang, "how.html") + "\n\n" +
 		i18n.T(lang, "how.files") + "\n\n" + i18n.T(lang, "how.paste") + "\n\n" +
 		i18n.T(lang, "how.math") + "\n\n" +
 		i18n.T(lang, "how.limits") + "\n\n" +
