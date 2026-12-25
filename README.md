@@ -48,7 +48,7 @@ this table is not a live deployment check.
 
 ## Quick Start
 
-You need Go 1.26.10+, Docker, a Telegram token from
+You need Go 1.26.12+, Docker, a Telegram token from
 [BotFather](https://t.me/BotFather), and access to the Asterfield shared
 `core-postgres` database.
 

@@ -13,6 +13,18 @@ See [`docs/versioning.md`](docs/versioning.md) for what the numbers mean and
 
 Use this section for changes that are merged but not released yet.
 
+## v0.1.7-alpha.1 - 2026-12-25
+
+Found in the production bot's own conversions. It runs on the production bot,
+since there is no test one: Telegram's reading of `<br>` in Rich Markdown has
+not been seen live yet.
+
+### Security
+
+- Built with Go 1.26.12, which fixes GO-2026-7051 and GO-2026-7052 in
+  `net/http`. `govulncheck` finds the bot reaching both through its HTTP
+  client and health server.
+
 ### Fixed
 
 - **A message that is not Markdown keeps its line breaks.** Rich Markdown reads
